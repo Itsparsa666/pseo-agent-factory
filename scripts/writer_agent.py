@@ -7,7 +7,7 @@ import urllib.error
 from itertools import combinations
 
 ARTICLES_PATH = "data/articles.json"
-BATCH_SIZE = 3
+BATCH_SIZE = 10
 EXCLUDE_KEYWORDS = (
     "image", "tts", "audio", "embedding", "aqa", "vision",
     "veo", "imagen", "robotics", "computer-use", "deep-research", "learnlm", "gemma"
