@@ -268,5 +268,65 @@
     "choose_a": "Pick Vultr if you are running lightweight inference, small-scale fine-tuning, or regional web applications where budget and quick deployment are the primary concerns.",
     "choose_b": "Pick CoreWeave if you are deploying large language models or complex MLOps pipelines that require the massive VRAM and computational power of the L40S architecture.",
     "pro_tip": "Always benchmark your specific model's VRAM requirements first; if your model fits on an A16, Vultr is cheaper, but if you require frequent scaling, CoreWeave's per-second billing prevents paying for unused minutes."
+  },
+  "clore-ai-vs-runpod": {
+    "summary": "Clore.ai offers a significantly lower hourly rate of $0.28 compared to RunPod's $0.44 for the same RTX 4090 GPU, making it ideal for cost-conscious long-running tasks. However, RunPod offsets its higher price with per-second billing, faster boot times, and pre-configured deployment templates. The key trade-off comes down to Clore.ai's raw hourly savings versus RunPod's polished developer experience and short-burst efficiency.",
+    "choose_a": "Pick Clore.ai if you are a budget-focused developer running long training jobs where lower hourly rates provide maximum savings and you are comfortable with a crypto-native platform.",
+    "choose_b": "Pick RunPod if you need instant prototyping, pre-built AI/LLM templates, or run short, intermittent workloads that benefit from precise per-second billing.",
+    "pro_tip": "Prototype and debug your scripts on RunPod using per-second billing to avoid paying for setup idle time, then migrate long-running batch training jobs to Clore.ai to capture the 36% hourly cost discount."
+  },
+  "clore-ai-vs-vast-ai": {
+    "summary": "Both Clore.ai and Vast.ai offer highly competitive pricing for RTX 4090 GPUs at around $0.28 to $0.29 per hour with sub-two-minute setup times. While Clore.ai has a marginally lower hourly rate, Vast.ai features per-second billing which provides superior value for short, bursty execution. Choosing between them comes down to balancing Clore's crypto-native platform against Vast's established marketplace and fine-grained billing precision.",
+    "choose_a": "Choose Clore.ai if you want the absolute lowest continuous hourly rate for long-running training jobs and prefer a crypto-integrated GPU marketplace.",
+    "choose_b": "Opt for Vast.ai if you need per-second billing granularity for frequent, short-lived batch jobs or rapid model experimentation.",
+    "pro_tip": "Always match the provider's billing granularity to your job duration; for micro-tasks running just a few minutes, Vast.ai's per-second billing can cost less overall despite Clore.ai's slightly lower hourly rate."
+  },
+  "clore-ai-vs-lambda-labs": {
+    "summary": "Clore.ai offers significantly lower costs for consumer-grade hardware, making it ideal for experimental workloads, while Lambda Labs provides enterprise-grade infrastructure built for stability and professional research. Both platforms utilize per-minute billing, but the trade-off lies between the raw performance-per-dollar of the RTX 4090 and the guaranteed reliability and professional support of Lambda's A10 instances.",
+    "choose_a": "Choose Clore.ai if you are a budget-conscious developer, hobbyist, or crypto-native user looking to maximize compute hours for fine-tuning or inference tasks where hardware redundancy is less critical.",
+    "choose_b": "Choose Lambda Labs if you are a professional research team or enterprise user requiring consistent uptime, enterprise-grade hardware, and a reliable environment for long-running production training jobs.",
+    "pro_tip": "Use Clore.ai for rapid prototyping and iterative testing to save costs, then migrate your final, validated training pipelines to Lambda Labs to ensure stability and avoid potential hardware-related interruptions."
+  },
+  "clore-ai-vs-tensordock": {
+    "summary": "Both providers offer identical RTX 4090 hardware, but Clore.ai provides a lower hourly rate while TensorDock offers more granular per-second billing. The choice depends on whether you prioritize absolute lowest cost or require the specific VM customization and infrastructure reliability often found with TensorDock.",
+    "choose_a": "Choose Clore.ai if you are a budget-conscious developer or hobbyist looking for the most affordable raw compute power for short-term training tasks.",
+    "choose_b": "Choose TensorDock if you require specific VM configurations, higher availability guarantees, or need precise billing for intermittent, high-frequency inference workloads.",
+    "pro_tip": "Always utilize spot or preemptible instances for non-critical batch processing to save up to 50% compared to on-demand rates, but ensure your training scripts include frequent checkpointing to prevent data loss."
+  },
+  "clore-ai-vs-salad": {
+    "summary": "Both providers offer identical RTX 4090 hardware at highly competitive rates, with SaladCloud providing a slight edge in pricing and granular per-second billing. Clore.ai offers a faster deployment time, while SaladCloud is better optimized for high-throughput, stateless workloads.",
+    "choose_a": "Choose Clore.ai if you need rapid deployment times and prefer a platform that caters to decentralized, community-driven GPU rental workflows.",
+    "choose_b": "Choose SaladCloud if you are running large-scale, stateless AI inference tasks where per-second billing and cost-efficiency at volume are your primary requirements.",
+    "pro_tip": "Always implement automated instance termination scripts to ensure you are not paying for idle compute time, especially when utilizing per-second billing models."
+  },
+  "clore-ai-vs-fluidstack": {
+    "summary": "Clore.ai offers a significantly lower price point and flexible per-minute billing, making it ideal for cost-sensitive individual developers. FluidStack commands a premium for its more robust infrastructure, which is better suited for users requiring reliable multi-node scaling and professional-grade cluster management.",
+    "choose_a": "Choose Clore.ai if you are an individual developer or hobbyist looking to minimize hourly costs for short-term tasks or experimentation.",
+    "choose_b": "Choose FluidStack if you are building production-level AI applications that require consistent uptime and the ability to scale across multiple GPU nodes.",
+    "pro_tip": "Run short, bursty training jobs on Clore.ai to take advantage of per-minute billing, but reserve FluidStack for long-running, multi-node training workloads where reliability and cluster orchestration are worth the higher hourly rate."
+  },
+  "clore-ai-vs-paperspace": {
+    "summary": "Clore.ai offers significantly higher raw performance and VRAM capacity at a lower price point compared to Paperspace. While Paperspace provides a more polished, enterprise-ready environment with granular per-second billing, Clore.ai is the superior choice for raw compute-heavy tasks on a budget.",
+    "choose_a": "Choose Clore.ai if you are an individual developer or researcher who needs maximum VRAM for training large models and prefers the lowest possible hourly cost.",
+    "choose_b": "Choose Paperspace if you require a managed, production-ready environment with integrated Jupyter notebooks and reliable uptime for team-based ML projects.",
+    "pro_tip": "Use Clore.ai for heavy model training or fine-tuning to maximize VRAM utilization, but keep your development and prototyping environment on Paperspace to leverage their managed notebook features and save time on infrastructure maintenance."
+  },
+  "clore-ai-vs-genesis-cloud": {
+    "summary": "Clore.ai offers superior performance with the RTX 4090 at a significantly lower price point compared to Genesis Cloud's RTX 3090. While Clore.ai provides flexible per-minute billing ideal for experimentation, Genesis Cloud offers a more stable, enterprise-focused environment suitable for long-running production tasks.",
+    "choose_a": "Choose Clore.ai if you are a developer prioritizing raw performance and cost-efficiency for short-term projects or iterative AI training.",
+    "choose_b": "Choose Genesis Cloud if your project requires consistent uptime, enterprise-grade reliability, or strict adherence to EU data residency regulations.",
+    "pro_tip": "Utilize Clore.ai for rapid prototyping and model testing to minimize costs, then migrate stable, long-running production inference workloads to Genesis Cloud to leverage their more predictable infrastructure."
+  },
+  "clore-ai-vs-vultr": {
+    "summary": "Clore.ai offers significantly higher raw performance per dollar with its consumer-grade RTX 4090, while Vultr provides enterprise-grade reliability and global infrastructure at a higher price point. Clore.ai's per-minute billing is more flexible for sporadic experimentation, whereas Vultr's hourly billing and professional support are better suited for stable, production-grade deployments.",
+    "choose_a": "Choose Clore.ai if you are an individual developer or researcher looking to maximize compute power for model training or inference on a tight budget.",
+    "choose_b": "Choose Vultr if you require enterprise-grade uptime, predictable network latency, and robust support for production applications that cannot afford downtime.",
+    "pro_tip": "Use Clore.ai for rapid prototyping and model training to save costs, then migrate your final, optimized model to Vultr when you need to deploy it into a production environment with guaranteed service levels."
+  },
+  "clore-ai-vs-coreweave": {
+    "summary": "Clore.ai offers a highly cost-effective, decentralized solution ideal for individual developers and hobbyists, while CoreWeave provides enterprise-grade performance with higher memory capacity for professional production workloads. The choice hinges on whether you prioritize extreme budget efficiency with consumer-grade hardware or reliable, high-memory scalability for complex LLM deployments.",
+    "choose_a": "Choose Clore.ai if you are an independent developer or researcher needing affordable access to consumer-grade GPUs for fine-tuning or small-scale inference.",
+    "choose_b": "Choose CoreWeave if you are an enterprise startup requiring high-memory L40S cards, guaranteed uptime, and robust infrastructure for production-level AI applications.",
+    "pro_tip": "Use Clore.ai for rapid prototyping and iterative testing to save costs, then migrate your finalized, high-memory production models to CoreWeave to leverage their enterprise-grade stability and hardware support."
   }
 }
