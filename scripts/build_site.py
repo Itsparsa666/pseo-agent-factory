@@ -30,13 +30,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Cloud GPU Cost Comparisons</h1>
         <p class="text-slate-400 mb-6">Compare hourly rates, VRAM, billing models, and monthly costs across __PROVIDER_COUNT__ cloud GPU providers (__PAIR_COUNT__ interactive comparisons).</p>
 
-        <!-- BEGIN AADS AD UNIT 2467817 -->
+        <!-- BEGIN AADS AD UNIT 2467867 -->
         <div class="my-6">
             <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
-                <iframe data-aa='2467817' src='//acceptable.a-ads.com/2467817/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+                <iframe data-aa='2467867' src='//acceptable.a-ads.com/2467867/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
             </div>
         </div>
-        <!-- END AADS AD UNIT 2467817 -->
+        <!-- END AADS AD UNIT 2467867 -->
 
         <div class="mb-6">
             <input
