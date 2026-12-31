@@ -7,7 +7,7 @@ import urllib.error
 from itertools import combinations
 
 ARTICLES_PATH = "data/articles.json"
-BATCH_SIZE = 10
+BATCH_SIZE = 45
 EXCLUDE_KEYWORDS = (
     "image", "tts", "audio", "embedding", "aqa", "vision",
     "veo", "imagen", "robotics", "computer-use", "deep-research", "learnlm", "gemma"
@@ -50,6 +50,11 @@ def discover_models(api_key):
     return candidates
 
 
+def save_articles(articles):
+    with open(ARTICLES_PATH, "w", encoding="utf-8") as f:
+        json.dump(articles, f, indent=2, ensure_ascii=False)
+
+
 def call_gemini(a, b, api_key, models):
     prompt = f"""Compare these two cloud GPU providers for AI developers:
 Provider A: {a['name']} | GPU: {a['gpu']} ({a['vram']}) | Price: ${a['price_hr']}/hr | Billing: {a['billing']} | Setup: {a['setup_time']} | Best for: {a['best_for']}
@@ -81,31 +86,38 @@ Return ONLY a valid JSON object with exactly these 4 string keys:
             },
             method="POST",
         )
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            parts = data["candidates"][0]["content"]["parts"]
-            text_parts = [p.get("text", "") for p in parts if "text" in p and not p.get("thought")]
-            content = "\n".join(text_parts).strip() or parts[-1].get("text", "").strip()
-            match = re.search(r"\{.*\}", content, re.DOTALL)
-            parsed = json.loads(match.group(0) if match else content)
-            print(f"Success using {model}")
-            return (
-                {
-                    "summary": str(parsed.get("summary", "")).strip(),
-                    "choose_a": str(parsed.get("choose_a", "")).strip(),
-                    "choose_b": str(parsed.get("choose_b", "")).strip(),
-                    "pro_tip": str(parsed.get("pro_tip", "")).strip(),
-                },
-                model,
-            )
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")[:300]
-            print(f"HTTP {e.code} on {model}: {err_body}")
-            last_error = e
-        except Exception as e:
-            print(f"Error on {model}: {e}")
-            last_error = e
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                parts = data["candidates"][0]["content"]["parts"]
+                text_parts = [p.get("text", "") for p in parts if "text" in p and not p.get("thought")]
+                content = "\n".join(text_parts).strip() or parts[-1].get("text", "").strip()
+                match = re.search(r"\{.*\}", content, re.DOTALL)
+                parsed = json.loads(match.group(0) if match else content)
+                print(f"Success using {model}")
+                return (
+                    {
+                        "summary": str(parsed.get("summary", "")).strip(),
+                        "choose_a": str(parsed.get("choose_a", "")).strip(),
+                        "choose_b": str(parsed.get("choose_b", "")).strip(),
+                        "pro_tip": str(parsed.get("pro_tip", "")).strip(),
+                    },
+                    model,
+                )
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="replace")[:300]
+                print(f"HTTP {e.code} on {model}: {err_body}")
+                last_error = e
+                if e.code == 429 and attempt == 0:
+                    print("Rate limited (429), waiting 20s before retry...")
+                    time.sleep(20)
+                    continue
+                break
+            except Exception as e:
+                print(f"Error on {model}: {e}")
+                last_error = e
+                break
 
     raise last_error
 
@@ -128,6 +140,7 @@ def main():
     else:
         articles = {}
 
+    total_pairs = len(list(combinations(providers, 2)))
     pending = [
         (a, b, f"{a['slug']}-vs-{b['slug']}")
         for a, b in combinations(providers, 2)
@@ -138,21 +151,27 @@ def main():
         print("All comparison pages already have AI articles.")
         return
 
+    print(f"Starting batch: {len(pending)} remaining out of {total_pairs}.")
     updated = 0
     for a, b, slug in pending[:BATCH_SIZE]:
-        print(f"Generating analysis for {slug}...")
-        article, used_model = call_gemini(a, b, api_key, models)
-        articles[slug] = article
-        if used_model in models:
-            models.remove(used_model)
-            models.insert(0, used_model)
-        updated += 1
-        time.sleep(2)
+        print(f"Generating analysis for {slug} ({len(articles) + 1}/{total_pairs})...")
+        try:
+            article, used_model = call_gemini(a, b, api_key, models)
+            articles[slug] = article
+            save_articles(articles)
+            if used_model in models:
+                models.remove(used_model)
+                models.insert(0, used_model)
+            updated += 1
+            time.sleep(3)
+        except Exception as e:
+            print(f"Stopping batch cleanly after error on {slug}: {e}")
+            break
 
-    with open(ARTICLES_PATH, "w", encoding="utf-8") as f:
-        json.dump(articles, f, indent=2, ensure_ascii=False)
+    if updated == 0:
+        raise RuntimeError("No new articles were generated in this run.")
 
-    print(f"Saved {updated} new AI articles. Total: {len(articles)}/{len(articles) + len(pending) - updated}.")
+    print(f"Done. Added {updated} new AI articles. Total: {len(articles)}/{total_pairs}.")
 
 
 if __name__ == "__main__":
