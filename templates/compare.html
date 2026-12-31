@@ -3,50 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ a.name }} vs {{ b.name }}: GPU Cost Calculator (2026)</title>
-  <meta name="description" content="Compare {{ a.name }} vs {{ b.name }} GPU pricing. Calculate your exact monthly cloud cost." />
+  <title>{{ a.name }} vs {{ b.name }}: Cloud GPU Cost Calculator (2026)</title>
+  <meta name="description" content="Compare {{ a.name }} (${{ a.price_hr }}/hr) vs {{ b.name }} (${{ b.price_hr }}/hr). Calculate monthly and annual GPU cloud savings interactively." />
+  <link rel="canonical" href="{{ canonical_url }}" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which is cheaper: {{ a.name }} or {{ b.name }}?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "{{ cheaper.name }} is cheaper at ${{ cheaper.price_hr }}/hr compared to {{ pricier.name }} at ${{ pricier.price_hr }}/hr, saving about {{ pct_cheaper }}% on hourly compute costs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does 100 hours of GPU usage cost on {{ a.name }} vs {{ b.name }}?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 100 hours per month, {{ a.name }} costs approximately ${{ '%.2f'|format(a.price_hr * 100) }} while {{ b.name }} costs approximately ${{ '%.2f'|format(b.price_hr * 100) }}."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen p-6">
+<body class="bg-slate-950 text-slate-100 min-h-screen p-5 md:p-8">
   <div class="max-w-3xl mx-auto">
-    <a href="../index.html" class="text-sm text-sky-400 hover:underline">&larr; All Comparisons</a>
-    <h1 class="text-3xl font-bold mt-4">{{ a.name }} vs {{ b.name }}</h1>
-    <p class="text-slate-400 mt-2">Interactive GPU Cloud Cost Calculator &amp; Quick Comparison</p>
+    <a href="../index.html" class="text-sm text-sky-400 hover:underline">&larr; All 45 GPU Comparisons</a>
 
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-6">
-      <label class="block text-sm text-slate-300">
-        Monthly Usage: <span id="hrs-label" class="font-bold text-sky-400">100</span> hours/month
-      </label>
-      <input id="hrs" type="range" min="10" max="730" value="100" class="w-full mt-2 accent-sky-500" oninput="updateCost()" />
+    <div class="mt-4">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">
+        Price Winner: {{ cheaper.name }} ({{ pct_cheaper }}% Cheaper)
+      </span>
+      <h1 class="text-3xl md:text-4xl font-bold mt-3">{{ a.name }} vs {{ b.name }}</h1>
+      <p class="text-slate-400 mt-2">Interactive Cloud GPU Cost Calculator, Specs &amp; Annual Savings Breakdown</p>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-        <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
-          <h2 class="text-xl font-semibold">{{ a.name }}</h2>
-          <p class="text-xs text-slate-400">{{ a.gpu }} &bull; ${{ a.price_hr }}/hr</p>
-          <p class="text-2xl font-bold text-emerald-400 mt-3" id="cost-a"></p>
-          <p class="text-sm text-slate-300 mt-2">{{ a.pros }}</p>
-          <a href="{{ a.url }}" target="_blank" rel="nofollow sponsored" class="inline-block mt-4 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Try {{ a.name }}</a>
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="text-sm text-slate-300">
+          Monthly Usage: <span id="hrs-label" class="font-bold text-sky-400 text-base">100</span> hours/month
+        </label>
+        <div class="flex gap-2 text-xs">
+          <button onclick="setHours(50)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Part-time (50h)</button>
+          <button onclick="setHours(160)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Workday (160h)</button>
+          <button onclick="setHours(730)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">24/7 (730h)</button>
+        </div>
+      </div>
+
+      <input id="hrs" type="range" min="10" max="730" value="100" class="w-full mt-3 accent-sky-500" oninput="updateCost()" />
+
+      <div id="savings-box" class="mt-4 p-3 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl font-bold">{{ a.name }}</h2>
+            <p class="text-xs text-slate-400 mt-1">{{ a.gpu }} ({{ a.vram }}) &bull; ${{ a.price_hr }}/hr</p>
+            <p class="text-3xl font-bold text-emerald-400 mt-3" id="cost-a"></p>
+            <p class="text-sm text-slate-300 mt-3">{{ a.pros }}</p>
+          </div>
+          <a href="{{ a.url }}" target="_blank" rel="nofollow sponsored" class="inline-block text-center mt-5 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">Launch on {{ a.name }} &rarr;</a>
         </div>
 
-        <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
-          <h2 class="text-xl font-semibold">{{ b.name }}</h2>
-          <p class="text-xs text-slate-400">{{ b.gpu }} &bull; ${{ b.price_hr }}/hr</p>
-          <p class="text-2xl font-bold text-emerald-400 mt-3" id="cost-b"></p>
-          <p class="text-sm text-slate-300 mt-2">{{ b.pros }}</p>
-          <a href="{{ b.url }}" target="_blank" rel="nofollow sponsored" class="inline-block mt-4 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Try {{ b.name }}</a>
+        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl font-bold">{{ b.name }}</h2>
+            <p class="text-xs text-slate-400 mt-1">{{ b.gpu }} ({{ b.vram }}) &bull; ${{ b.price_hr }}/hr</p>
+            <p class="text-3xl font-bold text-emerald-400 mt-3" id="cost-b"></p>
+            <p class="text-sm text-slate-300 mt-3">{{ b.pros }}</p>
+          </div>
+          <a href="{{ b.url }}" target="_blank" rel="nofollow sponsored" class="inline-block text-center mt-5 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">Launch on {{ b.name }} &rarr;</a>
         </div>
       </div>
     </div>
+
+    <div class="mt-8">
+      <h2 class="text-xl font-bold mb-3">Quick Specs Comparison</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900 text-slate-300">
+            <tr>
+              <th class="p-3">Feature</th>
+              <th class="p-3">{{ a.name }}</th>
+              <th class="p-3">{{ b.name }}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-950">
+            <tr><td class="p-3 text-slate-400">Reference GPU</td><td class="p-3">{{ a.gpu }}</td><td class="p-3">{{ b.gpu }}</td></tr>
+            <tr><td class="p-3 text-slate-400">VRAM</td><td class="p-3">{{ a.vram }}</td><td class="p-3">{{ b.vram }}</td></tr>
+            <tr><td class="p-3 text-slate-400">Hourly Rate</td><td class="p-3 font-semibold text-emerald-400">${{ a.price_hr }}/hr</td><td class="p-3 font-semibold text-emerald-400">${{ b.price_hr }}/hr</td></tr>
+            <tr><td class="p-3 text-slate-400">Billing Model</td><td class="p-3">{{ a.billing }}</td><td class="p-3">{{ b.billing }}</td></tr>
+            <tr><td class="p-3 text-slate-400">Startup Speed</td><td class="p-3">{{ a.setup_time }}</td><td class="p-3">{{ b.setup_time }}</td></tr>
+            <tr><td class="p-3 text-slate-400">Best For</td><td class="p-3">{{ a.best_for }}</td><td class="p-3">{{ b.best_for }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      <h2 class="text-xl font-bold">Frequently Asked Questions</h2>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <h3 class="font-semibold text-slate-100">Which is cheaper: {{ a.name }} or {{ b.name }}?</h3>
+        <p class="text-sm text-slate-300 mt-1">{{ cheaper.name }} is more affordable at ${{ cheaper.price_hr }}/hr compared to {{ pricier.name }} at ${{ pricier.price_hr }}/hr (about {{ pct_cheaper }}% less per hour). However, choose {{ a.name }} if you prioritize {{ a.best_for | lower }}, or {{ b.name }} for {{ b.best_for | lower }}.</p>
+      </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <h3 class="font-semibold text-slate-100">How much is 24/7 monthly usage on both platforms?</h3>
+        <p class="text-sm text-slate-300 mt-1">Running continuously for 730 hours/month costs roughly ${{ '%.2f'|format(a.price_hr * 730) }}/mo on {{ a.name }} versus ${{ '%.2f'|format(b.price_hr * 730) }}/mo on {{ b.name }}.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-800">
+      <h2 class="text-lg font-bold mb-3">Related GPU Comparisons</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+        {% for r_slug, r_title in related %}
+        <a href="{{ r_slug }}.html" class="p-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sky-400">{{ r_title }} &rarr;</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <footer class="mt-10 text-xs text-slate-500 text-center">
+      Estimated on-demand rates as of 2026. Always verify live regional pricing before deploying.
+    </footer>
   </div>
 
   <script>
     const priceA = {{ a.price_hr }};
     const priceB = {{ b.price_hr }};
+    const nameA = "{{ a.name }}";
+    const nameB = "{{ b.name }}";
+
+    function setHours(val) {
+      document.getElementById('hrs').value = val;
+      updateCost();
+    }
+
     function updateCost() {
       const h = Number(document.getElementById('hrs').value);
+      const costA = h * priceA;
+      const costB = h * priceB;
+      const diffMo = Math.abs(costA - costB);
+      const diffYr = diffMo * 12;
+
       document.getElementById('hrs-label').innerText = h;
-      document.getElementById('cost-a').innerText = '$' + (h * priceA).toFixed(2) + '/mo';
-      document.getElementById('cost-b').innerText = '$' + (h * priceB).toFixed(2) + '/mo';
+      document.getElementById('cost-a').innerText = '$' + costA.toFixed(2) + '/mo';
+      document.getElementById('cost-b').innerText = '$' + costB.toFixed(2) + '/mo';
+
+      const winner = costA <= costB ? nameA : nameB;
+      document.getElementById('savings-box').innerHTML =
+        diffMo > 0
+          ? `<strong>${winner}</strong> saves you <strong class="text-emerald-400">$${diffMo.toFixed(2)}/mo</strong> (<strong class="text-emerald-400">$${diffYr.toFixed(0)}/year</strong>) at ${h} hrs/mo.`
+          : `Both providers cost the exact same at ${h} hrs/mo.`;
     }
     updateCost();
   </script>
