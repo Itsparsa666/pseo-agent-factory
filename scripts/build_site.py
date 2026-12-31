@@ -14,6 +14,11 @@ compare_tpl = env.get_template("compare.html")
 with open("data/providers.json", "r", encoding="utf-8") as f:
     providers = json.load(f)
 
+articles = {}
+if os.path.exists("data/articles.json"):
+    with open("data/articles.json", "r", encoding="utf-8") as f:
+        articles = json.load(f)
+
 all_pairs = []
 for a, b in combinations(providers, 2):
     slug = f"{a['slug']}-vs-{b['slug']}"
@@ -41,18 +46,22 @@ for a, b, slug, title in all_pairs:
         pct_cheaper=pct_cheaper,
         related=related,
         canonical_url=canonical_url,
+        article=articles.get(slug),
     )
     with open(f"dist/compare/{slug}.html", "w", encoding="utf-8") as out:
         out.write(html)
     sitemap_urls.append(canonical_url)
 
-cards_html = "\n".join(
-    f'''<a href="compare/{slug}.html" data-name="{title.lower()} {a['gpu'].lower()} {b['gpu'].lower()}" class="compare-card block p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
-      <div class="font-semibold text-sky-400">{title}</div>
-      <div class="text-xs text-slate-400 mt-1">${a['price_hr']}/hr ({a['gpu']}) vs ${b['price_hr']}/hr ({b['gpu']})</div>
+cards = []
+for a, b, slug, title in all_pairs:
+    badge = '<span class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">AI Guide</span>' if slug in articles else ""
+    cards.append(
+        f'''<a href="compare/{slug}.html" data-name="{title.lower()} {a["gpu"].lower()} {b["gpu"].lower()}" class="compare-card block p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+      <div class="font-semibold text-sky-400 flex items-center justify-between"><span>{title}</span>{badge}</div>
+      <div class="text-xs text-slate-400 mt-1">${a["price_hr"]}/hr ({a["gpu"]}) vs ${b["price_hr"]}/hr ({b["gpu"]})</div>
     </a>'''
-    for a, b, slug, title in all_pairs
-)
+    )
+cards_html = "\n".join(cards)
 
 index_template = """<!DOCTYPE html>
 <html lang="en">
@@ -110,4 +119,4 @@ with open("dist/sitemap.xml", "w", encoding="utf-8") as f:
 with open("dist/robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
 
-print(f"Built {len(all_pairs)} pages, index.html, sitemap.xml, and robots.txt successfully.")
+print(f"Built {len(all_pairs)} pages ({len(articles)} with AI analysis).")
