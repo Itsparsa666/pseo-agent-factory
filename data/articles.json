@@ -1,0 +1,20 @@
+{
+  "runpod-vs-vast-ai": {
+    "summary": "RunPod commands a premium at $0.44/hr for consistent infrastructure and rapid 10-second launch times ideal for dynamic inference, whereas Vast.ai offers a significantly cheaper $0.29/hr marketplace rate tailored for sustained compute. While both feature per-second billing, Vast.ai trades standard machine uniformity and fast provisioning for a 34% cost reduction. The choice boils down to paying for RunPod's frictionless developer experience versus Vast.ai's raw cost efficiency.",
+    "choose_a": "Pick RunPod if you need rapid deployment, reliable managed infrastructure, or seamless serverless endpoints for real-time AI inference and interactive development.",
+    "choose_b": "Pick Vast.ai if you are running multi-hour model fine-tuning or batch workloads where startup latency is negligible and minimizing hourly compute spend is your primary goal.",
+    "pro_tip": "Develop, containerize, and debug your code quickly on RunPod, then transfer your production-ready training scripts to Vast.ai to capture substantial cost savings on long compute runs."
+  },
+  "runpod-vs-lambda-labs": {
+    "summary": "RunPod delivers superior raw compute performance at a cheaper rate ($0.44/hr vs. $0.60/hr) coupled with granular per-second billing, making it exceptionally cost-effective for bursty workloads. However, while the RTX 4090 outperforms the A10 in raw inference speed, Lambda Labs offers enterprise-grade datacenter GPUs designed for long-term stability and compliance.",
+    "choose_a": "Pick RunPod if you are an independent developer or startup needing fast-launching, cost-effective environments for serverless inference, prototyping, and short development cycles.",
+    "choose_b": "Pick Lambda Labs if you are part of a research or production team that requires enterprise-certified hardware, predictable uptime, and sustained model training runs.",
+    "pro_tip": "Take advantage of RunPod's per-second billing and sub-minute spin-up for automated CI/CD test runs and fast prototyping, then evaluate Lambda Labs when scaling to persistent multi-day training jobs to avoid consumer GPU driver and platform stability quirks."
+  },
+  "runpod-vs-tensordock": {
+    "summary": "TensorDock offers stronger raw cost efficiency at $0.35/hr compared to RunPod's $0.44/hr, with both utilizing per-second billing for fine-grained usage control. However, RunPod offsets its 25% price premium with significantly faster setup times (~10 seconds) and a more mature ecosystem optimized for dynamic scaling.",
+    "choose_a": "Pick RunPod if you need rapid iteration, serverless autoscaling endpoints, or instant-launch dev pods that integrate easily into production pipelines.",
+    "choose_b": "Pick TensorDock if you run sustained, long-duration workloads like persistent Stable Diffusion web UIs or custom workstations where minimizing hourly compute costs is paramount.",
+    "pro_tip": "Deploy RunPod's serverless mode for bursty, sporadic API traffic, but migrate steady-state training or continuous generation tasks to TensorDock to save over 20% on hourly runtime."
+  }
+}
