@@ -68,6 +68,7 @@ index_template = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="01roSku05n9PEITuWrCbeO98UEdIQE05NGtmsa-pCmc" />
   <title>Cloud GPU Cost Comparisons & Calculators (2026)</title>
   <meta name="description" content="Compare 10 top cloud GPU providers across 45 interactive cost calculators. Find the cheapest RTX 4090, A10, and L40S cloud hosting." />
   <link rel="canonical" href="__BASE_URL__/" />
