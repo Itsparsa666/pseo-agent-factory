@@ -6,16 +6,51 @@ import urllib.request
 import urllib.error
 from itertools import combinations
 
-MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
-]
 ARTICLES_PATH = "data/articles.json"
 BATCH_SIZE = 3
+EXCLUDE_KEYWORDS = (
+    "image", "tts", "audio", "embedding", "aqa", "vision",
+    "veo", "imagen", "robotics", "computer-use", "deep-research", "learnlm", "gemma"
+)
 
 
-def call_gemini(a, b, api_key):
+def model_priority(name):
+    n = name.lower()
+    m = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
+    ver = (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    is_latest = 0 if "flash-latest" in n else 1
+    is_flash = 0 if "flash" in n else 1
+    is_preview = 1 if ("preview" in n or "exp" in n) else 0
+    return (is_latest, is_flash, -ver[0], -ver[1], is_preview, len(n))
+
+
+def discover_models(api_key):
+    url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100"
+    req = urllib.request.Request(
+        url,
+        headers={"x-goog-api-key": api_key},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    candidates = []
+    for item in data.get("models", []):
+        name = item.get("name", "")
+        methods = item.get("supportedGenerationMethods", [])
+        n = name.lower()
+        if "generateContent" not in methods or "gemini" not in n:
+            continue
+        if any(kw in n for kw in EXCLUDE_KEYWORDS):
+            continue
+        candidates.append(name)
+
+    candidates.sort(key=model_priority)
+    print(f"Discovered {len(candidates)} Gemini models. Top candidates: {candidates[:6]}")
+    return candidates
+
+
+def call_gemini(a, b, api_key, models):
     prompt = f"""Compare these two cloud GPU providers for AI developers:
 Provider A: {a['name']} | GPU: {a['gpu']} ({a['vram']}) | Price: ${a['price_hr']}/hr | Billing: {a['billing']} | Setup: {a['setup_time']} | Best for: {a['best_for']}
 Provider B: {b['name']} | GPU: {b['gpu']} ({b['vram']}) | Price: ${b['price_hr']}/hr | Billing: {b['billing']} | Setup: {b['setup_time']} | Best for: {b['best_for']}
@@ -35,8 +70,8 @@ Return ONLY a valid JSON object with exactly these 4 string keys:
     }
 
     last_error = None
-    for model in MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    for model in models[:15]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent"
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
@@ -49,16 +84,21 @@ Return ONLY a valid JSON object with exactly these 4 string keys:
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            content = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            parts = data["candidates"][0]["content"]["parts"]
+            text_parts = [p.get("text", "") for p in parts if "text" in p and not p.get("thought")]
+            content = "\n".join(text_parts).strip() or parts[-1].get("text", "").strip()
             match = re.search(r"\{.*\}", content, re.DOTALL)
             parsed = json.loads(match.group(0) if match else content)
             print(f"Success using {model}")
-            return {
-                "summary": str(parsed.get("summary", "")).strip(),
-                "choose_a": str(parsed.get("choose_a", "")).strip(),
-                "choose_b": str(parsed.get("choose_b", "")).strip(),
-                "pro_tip": str(parsed.get("pro_tip", "")).strip(),
-            }
+            return (
+                {
+                    "summary": str(parsed.get("summary", "")).strip(),
+                    "choose_a": str(parsed.get("choose_a", "")).strip(),
+                    "choose_b": str(parsed.get("choose_b", "")).strip(),
+                    "pro_tip": str(parsed.get("pro_tip", "")).strip(),
+                },
+                model,
+            )
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")[:300]
             print(f"HTTP {e.code} on {model}: {err_body}")
@@ -74,6 +114,10 @@ def main():
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
+
+    models = discover_models(api_key)
+    if not models:
+        raise RuntimeError("No compatible Gemini text models found for this API key.")
 
     with open("data/providers.json", "r", encoding="utf-8") as f:
         providers = json.load(f)
@@ -97,7 +141,11 @@ def main():
     updated = 0
     for a, b, slug in pending[:BATCH_SIZE]:
         print(f"Generating analysis for {slug}...")
-        articles[slug] = call_gemini(a, b, api_key)
+        article, used_model = call_gemini(a, b, api_key, models)
+        articles[slug] = article
+        if used_model in models:
+            models.remove(used_model)
+            models.insert(0, used_model)
         updated += 1
         time.sleep(2)
 
