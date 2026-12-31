@@ -6,7 +6,7 @@ from datetime import date
 from itertools import combinations
 from jinja2 import Environment, FileSystemLoader
 
-BASE_URL = "https://itsparsa666.github.io/pseo-agent-factory"
+BASE_URL = "https://gpurate.github.io"
 GOOGLE_VERIFICATION = "01roSku05n9PEITuWrCbeO98UEdIQE05NGtmsa-pCmc"
 
 INDEX_TEMPLATE = """<!DOCTYPE html>
