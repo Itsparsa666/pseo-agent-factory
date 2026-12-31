@@ -1,12 +1,178 @@
 [
-  {"slug":"runpod","name":"RunPod","gpu":"RTX 4090","vram":"24 GB","price_hr":0.44,"billing":"Per-second","setup_time":"~10 seconds","pros":"Fast cold starts, great serverless GPU endpoints, and reliable global templates.","best_for":"Serverless AI inference & quick dev pods","url":"https://runpod.io/?ref=YOUR_ID"},
-  {"slug":"vast-ai","name":"Vast.ai","gpu":"RTX 4090","vram":"24 GB","price_hr":0.29,"billing":"Per-second","setup_time":"1-3 minutes","pros":"Lowest marketplace prices with massive community GPU supply and flexible filters.","best_for":"Budget model fine-tuning & batch jobs","url":"https://vast.ai/?ref=YOUR_ID"},
-  {"slug":"lambda-labs","name":"Lambda Labs","gpu":"NVIDIA A10","vram":"24 GB","price_hr":0.60,"billing":"Per-minute","setup_time":"~1 minute","pros":"Enterprise-grade data centers, simple flat pricing, and strong reliability.","best_for":"Production training & research teams","url":"https://lambdalabs.com/?ref=YOUR_ID"},
-  {"slug":"tensordock","name":"TensorDock","gpu":"RTX 4090","vram":"24 GB","price_hr":0.35,"billing":"Per-second","setup_time":"~30 seconds","pros":"High-reliability marketplace tiers with customizable vCPU, RAM, and NVMe storage.","best_for":"Custom cloud workstations & Stable Diffusion","url":"https://tensordock.com/?ref=YOUR_ID"},
-  {"slug":"salad","name":"SaladCloud","gpu":"RTX 4090","vram":"24 GB","price_hr":0.25,"billing":"Per-second","setup_time":"1-2 minutes","pros":"Ultra-low pricing powered by a distributed consumer GPU network.","best_for":"High-volume, fault-tolerant batch inference","url":"https://salad.com/?ref=YOUR_ID"},
-  {"slug":"fluidstack","name":"FluidStack","gpu":"RTX 4090","vram":"24 GB","price_hr":0.42,"billing":"Per-minute","setup_time":"~1 minute","pros":"Clean enterprise support, dedicated GPU clusters, and predictable uptime.","best_for":"Startups scaling dedicated inference clusters","url":"https://fluidstack.io/?ref=YOUR_ID"},
-  {"slug":"paperspace","name":"Paperspace","gpu":"RTX A4000","vram":"16 GB","price_hr":0.51,"billing":"Per-second","setup_time":"~20 seconds","pros":"Beginner-friendly Jupyter notebooks backed by DigitalOcean infrastructure.","best_for":"Rapid prototyping & browser-based notebooks","url":"https://www.paperspace.com/?ref=YOUR_ID"},
-  {"slug":"genesis-cloud","name":"Genesis Cloud","gpu":"RTX 3090","vram":"24 GB","price_hr":0.49,"billing":"Per-hour","setup_time":"~2 minutes","pros":"Powered by 100% renewable energy with strong European privacy compliance.","best_for":"EU GDPR-compliant AI workloads","url":"https://www.genesiscloud.com/?ref=YOUR_ID"},
-  {"slug":"vultr","name":"Vultr Cloud GPU","gpu":"NVIDIA A16","vram":"16 GB","price_hr":0.55,"billing":"Per-hour","setup_time":"~1 minute","pros":"Global data center regions with easy integration into standard cloud networking.","best_for":"Low-latency regional web & AI apps","url":"https://www.vultr.com/?ref=YOUR_ID"},
-  {"slug":"coreweave","name":"CoreWeave","gpu":"NVIDIA L40S","vram":"48 GB","price_hr":1.25,"billing":"Per-second","setup_time":"1-2 minutes","pros":"Purpose-built Kubernetes cloud with InfiniBand networking for heavy AI workloads.","best_for":"Large-scale LLM hosting & enterprise MLOps","url":"https://www.coreweave.com/?ref=YOUR_ID"}
+  {
+    "slug": "clore-ai",
+    "name": "Clore.ai",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.28,
+    "billing": "Per-minute",
+    "setup_time": "~1 min",
+    "pros": [
+      "Crypto payments (BTC, USDT, CLORE)",
+      "No KYC required",
+      "Per-minute billing & spot bidding"
+    ],
+    "best_for": "Budget AI devs & crypto-native GPU renters",
+    "url": "https://clore.ai/register?ref_id=5licmk6t"
+  },
+  {
+    "slug": "runpod",
+    "name": "RunPod",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.44,
+    "billing": "Per-second",
+    "setup_time": "~30 sec",
+    "pros": [
+      "Fast container templates",
+      "Secure & Community cloud tiers",
+      "Serverless GPU endpoints"
+    ],
+    "best_for": "Fast prototyping & Stable Diffusion / LLM templates",
+    "url": "https://www.runpod.io/"
+  },
+  {
+    "slug": "vast-ai",
+    "name": "Vast.ai",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.29,
+    "billing": "Per-second",
+    "setup_time": "~1-2 min",
+    "pros": [
+      "Large peer-to-peer GPU marketplace",
+      "Interruptible spot pricing",
+      "Wide variety of consumer & datacenter cards"
+    ],
+    "best_for": "Lowest-cost experimentation & batch training",
+    "url": "https://vast.ai/"
+  },
+  {
+    "slug": "lambda-labs",
+    "name": "Lambda Labs",
+    "gpu": "NVIDIA A10",
+    "vram": "24 GB",
+    "price_hr": 0.60,
+    "billing": "Per-minute",
+    "setup_time": "~1 min",
+    "pros": [
+      "Dedicated enterprise infrastructure",
+      "Pre-installed ML stack",
+      "Zero egress fees"
+    ],
+    "best_for": "Reliable deep learning training & research teams",
+    "url": "https://lambdalabs.com/"
+  },
+  {
+    "slug": "tensordock",
+    "name": "TensorDock",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.35,
+    "billing": "Per-second",
+    "setup_time": "~1 min",
+    "pros": [
+      "Flexible CPU/RAM/storage customization",
+      "Global datacenter locations",
+      "Simple VM & container deployment"
+    ],
+    "best_for": "Custom VM specs & cost-effective inference",
+    "url": "https://tensordock.com/"
+  },
+  {
+    "slug": "salad",
+    "name": "SaladCloud",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.25,
+    "billing": "Per-second",
+    "setup_time": "~2 min",
+    "pros": [
+      "Ultra-low distributed consumer GPU pricing",
+      "Built-in container scaling",
+      "Great for high-volume batch inference"
+    ],
+    "best_for": "Stateless AI inference & image generation at scale",
+    "url": "https://salad.com/"
+  },
+  {
+    "slug": "fluidstack",
+    "name": "FluidStack",
+    "gpu": "RTX 4090",
+    "vram": "24 GB",
+    "price_hr": 0.42,
+    "billing": "Per-hour",
+    "setup_time": "~2 min",
+    "pros": [
+      "High-speed InfiniBand clusters available",
+      "Dedicated enterprise support",
+      "Managed Kubernetes & Slurm clusters"
+    ],
+    "best_for": "Scaling from single GPUs to multi-node clusters",
+    "url": "https://www.fluidstack.io/"
+  },
+  {
+    "slug": "paperspace",
+    "name": "Paperspace",
+    "gpu": "RTX A4000",
+    "vram": "16 GB",
+    "price_hr": 0.51,
+    "billing": "Per-second",
+    "setup_time": "~45 sec",
+    "pros": [
+      "Beginner-friendly Gradient notebooks",
+      "Managed ML workflows",
+      "Owned by DigitalOcean"
+    ],
+    "best_for": "Managed Jupyter notebooks & small ML teams",
+    "url": "https://www.paperspace.com/"
+  },
+  {
+    "slug": "genesis-cloud",
+    "name": "Genesis Cloud",
+    "gpu": "RTX 3090",
+    "vram": "24 GB",
+    "price_hr": 0.49,
+    "billing": "Per-hour",
+    "setup_time": "~1 min",
+    "pros": [
+      "100% renewable energy datacenters",
+      "Predictable European datacenter pricing",
+      "Snapshots & persistent block storage"
+    ],
+    "best_for": "Long-running workloads & EU data compliance",
+    "url": "https://www.genesiscloud.com/"
+  },
+  {
+    "slug": "vultr",
+    "name": "Vultr",
+    "gpu": "NVIDIA A16",
+    "vram": "16 GB",
+    "price_hr": 0.55,
+    "billing": "Per-hour",
+    "setup_time": "~1 min",
+    "pros": [
+      "30+ global cloud regions",
+      "Full cloud ecosystem (VPC, load balancers)",
+      "Fractional GPU options"
+    ],
+    "best_for": "Production apps needing global edge regions",
+    "url": "https://www.vultr.com/"
+  },
+  {
+    "slug": "coreweave",
+    "name": "CoreWeave",
+    "gpu": "NVIDIA L40S",
+    "vram": "48 GB",
+    "price_hr": 1.25,
+    "billing": "Per-second",
+    "setup_time": "~1 min",
+    "pros": [
+      "Purpose-built AI cloud architecture",
+      "Enterprise SLA & high VRAM cards",
+      "Native Kubernetes orchestration"
+    ],
+    "best_for": "Enterprise AI startups & heavy LLM production",
+    "url": "https://www.coreweave.com/"
+  }
 ]
