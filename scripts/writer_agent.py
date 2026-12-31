@@ -5,8 +5,10 @@ import urllib.request
 import urllib.error
 from itertools import combinations
 
-API_URL = "https://models.github.ai/inference/chat/completions"
-MODEL = "openai/gpt-4o-mini"
+ENDPOINTS = [
+    ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+    ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+]
 ARTICLES_PATH = "data/articles.json"
 BATCH_SIZE = 3
 
@@ -22,40 +24,54 @@ Return ONLY a valid JSON object with exactly these 4 string keys:
 - "choose_b": 1-2 sentences on who should pick {b['name']}.
 - "pro_tip": 1 practical cost-optimization tip when choosing between them."""
 
-    payload = {
-        "model": MODEL,
-        "messages": [
-            {"role": "system", "content": "You are a concise cloud infrastructure engineer writing accurate SEO comparisons. Output valid JSON only."},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.4,
-        "response_format": {"type": "json_object"},
-    }
+    last_error = None
+    for url, model in ENDPOINTS:
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "You are a concise cloud infrastructure engineer writing accurate SEO comparisons. Output valid JSON only."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.4,
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Accept": "application/json",
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "pseo-agent-factory/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read().decode("utf-8", errors="replace").strip()
+                print(f"Endpoint {url} -> status {resp.status}, final_url={resp.geturl()}, len={len(raw)}")
+                if not raw.startswith("{"):
+                    print(f"Non-JSON body preview: {raw[:300]}")
+                    last_error = RuntimeError(f"Non-JSON response from {url}")
+                    continue
+                data = json.loads(raw)
+            content = data["choices"][0]["message"]["content"].strip()
+            match = re.search(r"\{.*\}", content, re.DOTALL)
+            parsed = json.loads(match.group(0) if match else content)
+            return {
+                "summary": str(parsed.get("summary", "")).strip(),
+                "choose_a": str(parsed.get("choose_a", "")).strip(),
+                "choose_b": str(parsed.get("choose_b", "")).strip(),
+                "pro_tip": str(parsed.get("pro_tip", "")).strip(),
+            }
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")[:300]
+            print(f"HTTP {e.code} from {url}: {err_body}")
+            last_error = e
+        except Exception as e:
+            print(f"Error from {url}: {e}")
+            last_error = e
 
-    req = urllib.request.Request(
-        API_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-
-    content = data["choices"][0]["message"]["content"].strip()
-    match = re.search(r"\{.*\}", content, re.DOTALL)
-    parsed = json.loads(match.group(0) if match else content)
-    return {
-        "summary": str(parsed.get("summary", "")).strip(),
-        "choose_a": str(parsed.get("choose_a", "")).strip(),
-        "choose_b": str(parsed.get("choose_b", "")).strip(),
-        "pro_tip": str(parsed.get("pro_tip", "")).strip(),
-    }
+    raise last_error
 
 
 def main():
@@ -85,12 +101,8 @@ def main():
     updated = 0
     for a, b, slug in pending[:BATCH_SIZE]:
         print(f"Generating analysis for {slug}...")
-        try:
-            articles[slug] = call_ai(a, b, token)
-            updated += 1
-        except urllib.error.HTTPError as e:
-            print(f"HTTP error on {slug}: {e.code} {e.read().decode('utf-8', errors='ignore')}")
-            raise
+        articles[slug] = call_ai(a, b, token)
+        updated += 1
 
     with open(ARTICLES_PATH, "w", encoding="utf-8") as f:
         json.dump(articles, f, indent=2, ensure_ascii=False)
