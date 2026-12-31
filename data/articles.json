@@ -16,5 +16,65 @@
     "choose_a": "Pick RunPod if you need rapid iteration, serverless autoscaling endpoints, or instant-launch dev pods that integrate easily into production pipelines.",
     "choose_b": "Pick TensorDock if you run sustained, long-duration workloads like persistent Stable Diffusion web UIs or custom workstations where minimizing hourly compute costs is paramount.",
     "pro_tip": "Deploy RunPod's serverless mode for bursty, sporadic API traffic, but migrate steady-state training or continuous generation tasks to TensorDock to save over 20% on hourly runtime."
+  },
+  "runpod-vs-salad": {
+    "summary": "While both RunPod and SaladCloud offer the RTX 4090 (24 GB) with per-second billing, SaladCloud is significantly cheaper at $0.25/hr compared to RunPod's $0.44/hr. However, RunPod provisions almost instantly (~10 seconds), whereas SaladCloud takes 1-2 minutes to boot. This creates a trade-off between RunPod's low-latency setup for real-time applications and SaladCloud's massive cost savings for tolerant workloads.",
+    "choose_a": "Choose RunPod if you need ultra-fast spin-up times (~10 seconds) for interactive development, debugging, or real-time serverless AI endpoints.",
+    "choose_b": "Choose SaladCloud if you are executing high-volume, fault-tolerant batch inference where a 1-2 minute boot delay is acceptable in exchange for a ~43% cost reduction.",
+    "pro_tip": "Use RunPod's quick startup for prototyping and interactive development, then deploy your containerized production batch pipelines to SaladCloud to maximize compute cost savings."
+  },
+  "runpod-vs-fluidstack": {
+    "summary": "While FluidStack offers a slightly lower hourly rate of $0.42 compared to RunPod's $0.44, RunPod counters with per-second billing and near-instant 10-second spin-up times. RunPod excels at short, unpredictable workloads, whereas FluidStack is optimized for continuous cluster operations. Ultimately, the trade-off comes down to granular billing flexibility versus long-term steady-state savings.",
+    "choose_a": "Choose RunPod if you need rapid prototyping, serverless inference, or short bursty jobs that benefit from per-second billing and near-instant setup.",
+    "choose_b": "Choose FluidStack if you are a startup scaling dedicated, long-running GPU clusters where a lower hourly rate translates to cumulative savings.",
+    "pro_tip": "For short-lived or intermittent tasks lasting only a few minutes, RunPod's per-second billing will cost less overall despite the higher base rate, whereas FluidStack is the clear financial winner for non-stop 24/7 workloads."
+  },
+  "runpod-vs-paperspace": {
+    "summary": "RunPod delivers significantly higher compute performance and 24 GB VRAM at a lower hourly rate ($0.44/hr) compared to Paperspace's $0.51/hr for a 16 GB RTX A4000. While both feature fast startup times and granular per-second billing, RunPod offers superior price-to-performance value for compute-heavy tasks. Paperspace focuses its value proposition on user-friendly, browser-based notebook environments for early-stage development.",
+    "choose_a": "Pick RunPod if you need maximum GPU performance per dollar, extra VRAM for larger AI models, and fast serverless deployment capabilities.",
+    "choose_b": "Pick Paperspace if you prefer an integrated, browser-based Jupyter notebook environment designed for quick, visual prototyping without configuring custom container templates.",
+    "pro_tip": "Leverage RunPod's community or spot instances for non-critical workloads to lower the $0.44/hr rate even further while keeping access to 24 GB VRAM."
+  },
+  "runpod-vs-genesis-cloud": {
+    "summary": "RunPod provides significantly higher value with a faster RTX 4090 GPU, a cheaper $0.44/hr price point, and precise per-second billing compared to Genesis Cloud's RTX 3090 at $0.49/hr with hourly billing. While RunPod excels in raw compute performance and rapid 10-second setup, Genesis Cloud trades off raw value to cater specifically to regional European hosting requirements. Ultimately, RunPod leads on performance and price, whereas Genesis Cloud serves specialized compliance needs.",
+    "choose_a": "Choose RunPod if you need maximum GPU performance for serverless AI inference, rapid deployment, and granular per-second billing to minimize costs during development.",
+    "choose_b": "Choose Genesis Cloud if your organization requires strict EU GDPR compliance and data sovereignty for AI workloads hosted within European data centers.",
+    "pro_tip": "Use RunPod for short-lived dev pods or bursty inference tasks to leverage per-second billing, avoiding Genesis Cloud's full-hour minimum charges when scripts run for only a few minutes."
+  },
+  "runpod-vs-vultr": {
+    "summary": "RunPod delivers superior raw compute and 24 GB VRAM at a lower price point, amplified by per-second billing that minimizes waste for ephemeral workloads. In contrast, Vultr charges a premium for the enterprise-oriented NVIDIA A16 with less VRAM and hourly billing, but provides traditional cloud infrastructure with consistent regional availability. The trade-off balances RunPod's raw compute value and granular billing against Vultr's integrated cloud ecosystem and production networking reliability.",
+    "choose_a": "Pick RunPod if you need top-tier single-GPU performance, larger VRAM capacity for fine-tuning or inference, and the cost efficiency of per-second billing for fast-spinning dev environments.",
+    "choose_b": "Pick Vultr Cloud GPU if you require enterprise SLAs, co-located traditional compute and storage, or consistent geographic placement alongside your existing web infrastructure.",
+    "pro_tip": "Use RunPod for short-lived batch jobs and testing to exploit per-second billing, as spinning down a pod after 10 minutes saves roughly 83% of the hourly cost you would forfeit on Vultr's per-hour billing model."
+  },
+  "runpod-vs-coreweave": {
+    "summary": "While both providers offer granular per-second billing, RunPod delivers exceptional cost efficiency with its $0.44/hr RTX 4090 and near-instant spin-up times for lightweight workloads. CoreWeave costs nearly three times as much at $1.25/hr, but its enterprise-grade L40S provides double the VRAM (48 GB) essential for unquantized or larger LLM deployments. The primary trade-off lies between budget-friendly rapid iteration and high-capacity, production-grade memory scalability.",
+    "choose_a": "Pick RunPod if you need budget-friendly prototyping, quick experimentation, or serverless inference workloads that comfortably fit within 24 GB of VRAM.",
+    "choose_b": "Pick CoreWeave if you are deploying production MLOps pipelines or serving larger models that demand 48 GB of datacenter-grade VRAM and high concurrency.",
+    "pro_tip": "Benchmark your model's peak VRAM usage under load before committing; using RunPod for models that fit within 24 GB will cut your compute bill by roughly 65% compared to CoreWeave."
+  },
+  "vast-ai-vs-lambda-labs": {
+    "summary": "Vast.ai offers substantially better compute performance and cost efficiency with the RTX 4090 at less than half the price and per-second billing, though it runs on a variable-reliability marketplace. Lambda Labs provides enterprise-grade A10 GPUs with dedicated infrastructure and faster setup, trading raw consumer GPU performance for enterprise stability and uptime. For short or bursty workloads, Vast.ai yields unmatched value, whereas Lambda Labs delivers the predictable environment needed for mission-critical pipelines.",
+    "choose_a": "Pick Vast.ai if you are a solo developer or budget-conscious team prioritizing raw compute-per-dollar for experimental fine-tuning and batch jobs where occasional host interruptions are acceptable.",
+    "choose_b": "Choose Lambda Labs if your research team requires enterprise-level uptime, standard datacenter networking, and consistent environment stability for production workloads.",
+    "pro_tip": "Use Vast.ai's per-second billing for brief prototyping and hyperparameter sweeps, and make frequent model checkpoints to S3-compatible storage so interruptions won't result in lost progress."
+  },
+  "vast-ai-vs-tensordock": {
+    "summary": "Both providers offer per-second billing on RTX 4090 hardware, but Vast.ai provides superior raw cost efficiency at $0.29/hr versus TensorDock's $0.35/hr. In exchange for a 20% price premium, TensorDock offers near-instant deployment and an environment optimized for interactive development over Vast.ai's slightly slower marketplace provisioning. Consequently, Vast.ai wins on pure compute economy for sustained tasks, while TensorDock delivers a smoother experience for rapid, on-demand usage.",
+    "choose_a": "Pick Vast.ai if you are running long unattended training pipelines, hyperparameter tuning, or batch inference jobs where minimizing hourly compute spend is your primary metric.",
+    "choose_b": "Pick TensorDock if you require rapid provisioning under a minute for interactive UI workflows, Stable Diffusion prototyping, or custom cloud workstation environments.",
+    "pro_tip": "Leverage per-second billing by using TensorDock for quick code testing and immediate UI spin-up, then migrate your validated batch jobs to Vast.ai to capture the 17% lower run rate for sustained training."
+  },
+  "vast-ai-vs-salad": {
+    "summary": "Both providers offer aggressive per-second pricing on consumer-grade RTX 4090 hardware, making them among the cheapest compute options available. SaladCloud edges out on raw cost ($0.25/hr) and deployment speed, but its decentralized residential network introduces higher interruption risks suited strictly for stateless tasks. Vast.ai commands a slight premium ($0.29/hr) but provides greater host transparency, root SSH access, and stability essential for training workflows.",
+    "choose_a": "Pick Vast.ai if you need direct SSH access and persistent local storage to fine-tune models, run exploratory notebooks, or manage non-containerized environments.",
+    "choose_b": "Choose SaladCloud if you are orchestrating large-scale, fault-tolerant batch inference jobs where stateless container workers can seamlessly handle node preemptions.",
+    "pro_tip": "If choosing Vast.ai, bid on interruptible/spot instances to undercut SaladCloud's baseline pricing, but always configure automated checkpointing to external S3 storage to safeguard against node eviction."
+  },
+  "vast-ai-vs-fluidstack": {
+    "summary": "Vast.ai offers substantially lower hourly rates at $0.29/hr with granular per-second billing, making it a highly economical option for bursty and flexible workloads. In contrast, FluidStack charges a premium at $0.42/hr with per-minute billing, trading raw price efficiency for faster setup times and more reliable infrastructure. The core trade-off lies between community-driven marketplace savings and enterprise-ready stability for production deployments.",
+    "choose_a": "Pick Vast.ai if you are an independent researcher or engineer running cost-sensitive batch jobs and fine-tuning experiments where occasional host downtime or variability is acceptable.",
+    "choose_b": "Pick FluidStack if you are a growing startup deploying dedicated, production-facing inference endpoints that demand fast spin-up times and consistent hardware reliability.",
+    "pro_tip": "Adopt a hybrid strategy by running automated checkpointed training runs on Vast.ai's cheaper spot capacity, while reserving FluidStack for stable, low-latency customer-facing inference."
   }
 }
